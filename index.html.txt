@@ -1,0 +1,115 @@
+!DOCTYPE html
+html lang=tr
+head
+meta charset=UTF-8
+meta name=viewport content=width=device-width, initial-scale=1.0
+titleHızlı Ödev Takipçisititle
+style
+  root { --p #4f46e5; --pl #eef2ff; --s #10b981; --bg #f8fafc; --t #1e293b; }
+  body { font-family system-ui, -apple-system, sans-serif; background var(--bg); color var(--t); margin 0; height 100vh; display flex; align-items center; justify-content center; }
+  .box { max-width 440px; width 90%; background #fff; padding 28px; border-radius 20px; box-shadow 0 10px 25px rgba(0,0,0,0.07); text-align center; }
+  h1 { margin 0 0 18px; color var(--p); font-size 1.5rem; }
+  
+   Toplam Sayfa Ayarı 
+  .top-bar { display flex; align-items center; justify-content center; gap 8px; margin-bottom 20px; font-size 0.95rem; font-weight 600; color #475569; }
+  .top-bar input { width 60px; padding 5px; border 2px solid #cbd5e1; border-radius 8px; font-size 1rem; font-weight bold; text-align center; color var(--p); }
+  
+   Büyük Artı  Eksi Kontrolü 
+  .counter { display flex; align-items center; justify-content center; gap 20px; margin 20px 0; }
+  .btn-pm { width 56px; height 56px; border-radius 50%; border none; font-size 1.8rem; font-weight bold; cursor pointer; transition transform 0.1s, opacity 0.2s; display flex; align-items center; justify-content center; }
+  .btn-pmactive { transform scale(0.92); }
+  .btn-minus { background #fee2e2; color #dc2626; }
+  .btn-plus { background var(--p); color #fff; box-shadow 0 4px 12px rgba(79,70,229,0.3); }
+  .count-display { font-size 2.2rem; font-weight 800; color var(--t); min-width 110px; }
+
+   Motivasyon ve İstatistikler 
+  .mot { background var(--pl); color var(--p); padding 14px; border-radius 12px; font-weight 600; margin-bottom 20px; font-size 0.98rem; line-height 1.4; }
+  .p-bg { background #e2e8f0; border-radius 99px; height 14px; overflow hidden; margin-bottom 18px; }
+  .p-fill { background linear-gradient(90deg, var(--p), var(--s)); height 100%; width 0%; transition width 0.3s ease; }
+  
+  .stats { display flex; justify-content space-around; background #f1f5f9; padding 12px; border-radius 12px; }
+  .stat-item divfirst-child { font-size 1.3rem; font-weight bold; color var(--p); }
+  .stat-item divlast-child { font-size 0.8rem; color #64748b; }
+  .rst { margin-top 16px; background none; border none; color #94a3b8; font-size 0.85rem; cursor pointer; text-decoration underline; }
+style
+head
+body
+div class=box
+  h1📚 Ödev İlerleme Takibih1
+  
+  div class=top-bar
+    spanToplam Sayfaspan
+    input type=number id=totInp min=1 max=500 value=12 onchange=setTotal()
+  div
+
+  div class=counter
+    button class=btn-pm btn-minus onclick=step(-1)−button
+    div class=count-display id=mainCnt0  12div
+    button class=btn-pm btn-plus onclick=step(1)+button
+  div
+
+  div class=mot id=mot🚀 Hazırsan + butonuna basarak ilk sayfayı bitir!div
+
+  div class=p-bgdiv class=p-fill id=pBardivdiv
+
+  div class=stats
+    div class=stat-itemdiv id=remVal12divdivKalan Sayfadivdiv
+    div class=stat-itemdiv id=pctVal%0divdivTamamlanandivdiv
+  div
+
+  button class=rst onclick=resetAll()Sıfırlabutton
+div
+
+script
+  let total = parseInt(localStorage.getItem('tPage'))  12;
+  let done = parseInt(localStorage.getItem('dPage'))  0;
+
+  function getMsg(d, t) {
+    if (d === 0) return 🚀 Hazırsan + butonuna basarak ilk sayfayı bitir!;
+    if (d === t) return 🎉 TEBRİKLER!  + t +  sayfanın tamamını bitirdin!;
+    let r = d  t, rem = t - d;
+    if (rem === 1) return ⏳ SADECE 1 SAYFA KALDI! Derin bir nefes al ve bitir!;
+    if (r  0.25) return 👏 Harika başlangıç! İlk adımlar atıldı, devam et.;
+    if (r  0.50) return 💡 Çeyrek yol geçildi! Çok iyi ilerliyorsun.;
+    if (r === 0.50) return 🎯 TAM YARI YOL! İşin yarısı bitti bile!;
+    if (r  0.75) return ⚡ Yarıyı devirdin! Tempo harika, yokuş aşağı iniyorsun.;
+    return 🔥 Son virajdasın! Sadece  + rem +  sayfa kaldı!;
+  }
+
+  function step(val) {
+    done = Math.max(0, Math.min(total, done + val));
+    save();
+  }
+
+  function setTotal() {
+    let v = parseInt(document.getElementById('totInp').value);
+    total = isNaN(v)  v  1  1  (v  500  500  v);
+    if (done  total) done = total;
+    save();
+  }
+
+  function resetAll() {
+    done = 0;
+    save();
+  }
+
+  function save() {
+    localStorage.setItem('tPage', total);
+    localStorage.setItem('dPage', done);
+    draw();
+  }
+
+  function draw() {
+    document.getElementById('totInp').value = total;
+    document.getElementById('mainCnt').innerText = done +    + total;
+    document.getElementById('remVal').innerText = total - done;
+    let pct = Math.round((done  total)  100);
+    document.getElementById('pctVal').innerText = % + pct;
+    document.getElementById('pBar').style.width = pct + %;
+    document.getElementById('mot').innerText = getMsg(done, total);
+  }
+
+  draw();
+script
+body
+html
